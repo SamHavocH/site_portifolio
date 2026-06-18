@@ -342,74 +342,8 @@ function ScrollRevealSection({
   className: string;
   id: string;
 }) {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [progress, setProgress] = useState(0);
-  const maxProgressRef = useRef(0);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (prefersReducedMotion) {
-      setProgress(1);
-      return;
-    }
-
-    let frame = 0;
-
-    function updateProgress() {
-      if (frame) {
-        window.cancelAnimationFrame(frame);
-      }
-
-      frame = window.requestAnimationFrame(() => {
-        const section = sectionRef.current;
-        if (!section) {
-          return;
-        }
-
-        const rect = section.getBoundingClientRect();
-        const viewportHeight = window.innerHeight;
-        const start = viewportHeight * 0.92;
-        const end = viewportHeight * 0.42;
-        const nextProgress = Math.min(
-          1,
-          Math.max(0, (start - rect.top) / (start - end)),
-        );
-
-        maxProgressRef.current = Math.max(maxProgressRef.current, nextProgress);
-        setProgress(maxProgressRef.current);
-      });
-    }
-
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
-
-    return () => {
-      if (frame) {
-        window.cancelAnimationFrame(frame);
-      }
-
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
-    };
-  }, []);
-
-  const easedProgress = 1 - Math.pow(1 - progress, 3);
-
   return (
-    <section
-      ref={sectionRef}
-      id={id}
-      className={className}
-      style={{
-        opacity: easedProgress,
-        transform: `translateY(${(1 - easedProgress) * 30}px)`,
-        filter: `blur(${(1 - easedProgress) * 8}px)`,
-      }}
-    >
+    <section id={id} className={className}>
       {children}
     </section>
   );
