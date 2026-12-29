@@ -10,7 +10,7 @@ const description =
   "I build the product, the infrastructure and the machine that sells it. Data engineer turned product builder: ten B2B products live in 2026, own infrastructure, AI-run operations.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://samuel-fersil.vercel.app"),
+  metadataBase: new URL("https://samfersill.com"),
   title,
   description,
   openGraph: { title, description, images: ["https://github.com/SamHavocH.png"] },
