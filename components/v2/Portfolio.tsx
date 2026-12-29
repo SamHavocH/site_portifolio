@@ -15,6 +15,8 @@ import {
   type Locale,
   type T,
 } from "@/data/v2";
+import { Ascii } from "ascii.rest/react";
+import { torusKnot } from "ascii.rest/pieces";
 
 const CHAVE_IDIOMA = "samuel-fersil-locale";
 
@@ -211,11 +213,13 @@ export default function Portfolio() {
           <div className="hero-baixo">
             <p className="hero-sub" data-rv>{t(ui.hero.sub)}</p>
             <div className="hero-midia" data-rv aria-hidden={!heroMedia}>
-              {heroMedia?.type === "video" ? (
-                <video src={heroMedia.src} autoPlay muted loop playsInline />
+              {heroMedia?.type === "ascii" ? (
+                <Ascii piece={torusKnot} className="hero-ascii" />
+              ) : heroMedia?.type === "video" ? (
+                <video src={(heroMedia as { src: string }).src} autoPlay muted loop playsInline />
               ) : heroMedia?.type === "image" ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={heroMedia.src} alt="" />
+                <img src={(heroMedia as { src: string }).src} alt="" />
               ) : (
                 <span>{t(ui.hero.slot)}</span>
               )}

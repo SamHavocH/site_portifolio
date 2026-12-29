@@ -11,8 +11,8 @@ export const links = {
   silfi: "https://silfi-tech.net",
 };
 
-/** Mídia do hero. Vazio = moldura neutra. Samuel escolhe o que entra aqui (vídeo/imagem). */
-export const heroMedia: { type: "video" | "image"; src: string } | null = null;
+/** Mídia do hero. "ascii" = peça do ascii.rest (sugestão do Samuel); ou vídeo/imagem; null = moldura neutra. */
+export const heroMedia: { type: "video" | "image"; src: string } | { type: "ascii" } | null = { type: "ascii" };
 
 export const ui = {
   nav: { work: { "en-US": "Work", "pt-BR": "Trabalho" }, systems: { "en-US": "Systems", "pt-BR": "Sistemas" }, labs: { "en-US": "Labs", "pt-BR": "Labs" }, contact: { "en-US": "Contact", "pt-BR": "Contato" } },
