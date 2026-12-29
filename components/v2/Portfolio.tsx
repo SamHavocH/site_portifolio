@@ -321,22 +321,34 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* ---------- profundidade + trajetória ---------- */}
+        {/* ---------- profundidade ---------- */}
         <section className="fundo">
           <div className="lfs" data-rv>
             <p className="rotulo">{t(ui.depth.eyebrow)}</p>
             <h2 className="tit-secao">{t(ui.depth.title)}</h2>
             <p className="corpo">{t(ui.depth.copy)}</p>
-            <pre className="term" aria-hidden="true">{`$ make -j$(nproc) && make modules_install
+          </div>
+          <pre className="term" data-rv aria-hidden="true">{`$ make -j$(nproc) && make modules_install
   INSTALL /lib/modules/6.x/kernel
 $ grub-install /dev/sda
 Installation finished. No error reported.
 $ systemctl --version
 systemd 25x (+PAM +AUDIT +SELINUX …)
 [  OK  ] Reached target Multi-User System.`}</pre>
-          </div>
+        </section>
+
+        {/* ---------- sobre ---------- */}
+        <section className="sobre">
+          <figure className="foto" data-rv>
+            <picture>
+              <source srcSet="/samuel.avif" type="image/avif" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/samuel-recorte.webp" alt="Samuel Fersil" width={1214} height={1360} loading="lazy" />
+            </picture>
+          </figure>
           <div className="trajeto" data-rv>
             <p className="rotulo">{t(ui.path.eyebrow)}</p>
+            <h2 className="tit-secao">Samuel Fersil</h2>
             <ol>{ui.path.items.map((it, i) => <li key={i}>{t(it)}</li>)}</ol>
           </div>
         </section>

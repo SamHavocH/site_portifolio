@@ -183,9 +183,9 @@ body.desceu .topo { transform: translateY(-110%); }
 @media (max-width: 560px) { .labs-grade { grid-template-columns: 1fr; } }
 
 /* ---------- profundidade + trajetória ---------- */
-.fundo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); padding: clamp(4rem, 8vw, 7rem) var(--margem); border-top: 1px solid var(--borda); }
+.fundo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); padding: clamp(4rem, 8vw, 7rem) var(--margem); border-top: 1px solid var(--borda); }
 .lfs .tit-secao { font-size: clamp(2rem, 4vw, 3.6rem); max-width: 18ch; margin-bottom: 1.2rem; }
-.term { margin-top: 2rem; background: #050505; border: 1px solid var(--borda); border-radius: 12px; padding: 1.2rem; font: 0.78rem/1.7 var(--mono); color: #b9f5c4; overflow-x: auto; }
+.term { margin: 0; background: #050505; border: 1px solid var(--borda); border-radius: 12px; padding: 1.2rem; font: 0.78rem/1.7 var(--mono); color: #b9f5c4; overflow-x: auto; }
 .trajeto ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
 .trajeto li { counter-increment: t; padding: 1rem 0 1rem 3rem; border-bottom: 1px solid var(--borda); position: relative; line-height: 1.5; color: rgba(239, 234, 224, 0.8); }
 .trajeto li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 1.05rem; font: 0.8rem var(--mono); color: var(--sinal); }
@@ -214,3 +214,13 @@ body.desceu .topo { transform: translateY(-110%); }
 /* peça ascii.rest no hero */
 .hero-ascii { width: 100%; height: 100%; display: grid; place-items: center; color: var(--sinal); font-size: clamp(6px, 0.7vw, 10px); line-height: 1; }
 .hero-ascii canvas, .hero-ascii pre { max-width: 100%; max-height: 100%; }
+
+/* ---------- sobre ---------- */
+.sobre { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); padding: clamp(4rem, 8vw, 7rem) var(--margem); border-top: 1px solid var(--borda); align-items: center; }
+.foto { margin: 0; position: relative; display: grid; place-items: end center; aspect-ratio: 1214 / 1360; }
+.foto::before { content: ""; position: absolute; inset: 12% 6% 0; border-radius: 50% 50% 22px 22px; background: radial-gradient(70% 60% at 50% 35%, rgba(255, 91, 46, 0.55), rgba(255, 91, 46, 0.08) 70%, transparent); }
+.foto picture { position: relative; width: 100%; }
+.foto img { width: 100%; height: auto; display: block; transform: translateY(16px); transition: transform 1.4s var(--curva); }
+.foto.in img { transform: none; }
+.trajeto .tit-secao { margin-bottom: 2rem; }
+@media (max-width: 820px) { .sobre { grid-template-columns: 1fr; } }
